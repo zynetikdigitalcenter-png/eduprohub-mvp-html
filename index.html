@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>EduPro Hub — Prototype V2</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="splash" class="splash">
+  <div class="splash-card">
+    <img src="assets/logo.svg" alt="logo" class="splash-logo">
+    <h2>EduPro Hub</h2>
+    <p>Apprends. Prépare ta carrière. Gagne des opportunités.</p>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="left"><img src="assets/logo.svg" class="logo" alt="logo"></div>
+  <div class="center">EduPro Hub</div>
+  <div class="right" id="topAction"></div>
+</header>
+
+<main id="app">
+  <!-- Landing / Home -->
+  <section id="home" class="screen active">
+    <div class="hero card">
+      <h1>Bienvenue sur EduPro Hub</h1>
+      <p>La super-app pour étudiants : révisions IA, CV, marketplace.</p>
+      <div class="cta-row">
+        <button class="btn btn-primary" data-target="signup" id="ctaSignup">S'inscrire</button>
+        <button class="btn btn-outline" data-target="login" id="ctaLogin">Se connecter</button>
+      </div>
+    </div>
+
+    <div class="features card">
+      <div class="feature"><h3>📚 Révision IA</h3><p>Pose une question, reçois une réponse claire.</p></div>
+      <div class="feature"><h3>📝 CV & Carrière</h3><p>Génère un CV prêt pour postuler.</p></div>
+      <div class="feature"><h3>🛒 Marketplace</h3><p>Propose et trouve des services étudiants.</p></div>
+    </div>
+  </section>
+
+  <!-- Signup -->
+  <section id="signup" class="screen">
+    <div class="screen-header"><button class="back">⬅</button><h2>Créer un compte</h2></div>
+    <div class="card form-card">
+      <form id="signupForm">
+        <div class="row"><input id="firstName" placeholder="Prénom" required/></div>
+        <div class="row"><input id="lastName" placeholder="Nom" required/></div>
+        <div class="row"><input id="email" type="email" placeholder="Email" required/></div>
+        <div class="row">
+          <select id="role" required>
+            <option value="student">Étudiant / Élève</option>
+            <option value="parent">Parent</option>
+            <option value="company">Entreprise</option>
+            <option value="pro">Professionnel</option>
+          </select>
+        </div>
+        <div class="row"><input id="password" type="password" placeholder="Mot de passe" required/></div>
+        <div class="row"><button class="btn btn-primary" type="submit">Créer mon compte</button></div>
+      </form>
+      <p class="muted">Crédits offerts à l'inscription : <strong id="welcomeCredits">200</strong></p>
+    </div>
+  </section>
+
+  <!-- Login -->
+  <section id="login" class="screen">
+    <div class="screen-header"><button class="back">⬅</button><h2>Connexion</h2></div>
+    <div class="card form-card">
+      <form id="loginForm">
+        <div class="row"><input id="loginEmail" placeholder="Email" required/></div>
+        <div class="row"><input id="loginPassword" type="password" placeholder="Mot de passe" required/></div>
+        <div class="row"><button class="btn btn-primary" type="submit">Se connecter</button></div>
+      </form>
+      <p class="muted">Pas encore inscrit ? <a href="#" id="toSignup">Crée un compte</a></p>
+    </div>
+  </section>
+
+  <!-- Dashboard / Connected Home -->
+  <section id="dashboard" class="screen">
+    <div class="screen-header"><button class="back hide">⬅</button><h2>Tableau de bord</h2></div>
+    <div class="card profile-card">
+      <img src="assets/avatar.png" class="avatar" alt="avatar">
+      <div class="profile-info">
+        <h3 id="displayName">Nom Prénom</h3>
+        <p class="muted" id="displayRole">Étudiant</p>
+        <div class="credit">Crédits : <strong id="credits">200</strong></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-secondary" data-target="revision">Réviser</button>
+        <button class="btn btn-outline" data-target="cv">Mon CV</button>
+      </div>
+    </div>
+
+    <div class="card quick-actions">
+      <div class="qa" data-target="revision">📚 Révision IA</div>
+      <div class="qa" data-target="cv">📝 Générateur CV</div>
+      <div class="qa" data-target="marketplace">🛒 Marketplace</div>
+    </div>
+  </section>
+
+  <!-- Revision IA -->
+  <section id="revision" class="screen">
+    <div class="screen-header"><button class="back">⬅</button><h2>Révision IA</h2></div>
+    <div class="card">
+      <div class="chat-area" id="chatArea">
+        <div class="bot-msg muted">Bonjour ! Pose ta question ou charge une image (simulation).</div>
+      </div>
+      <div class="composer">
+        <input id="qinput" placeholder="Pose ta question..." />
+        <button class="btn btn-primary" id="sendQ">Envoyer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CV generator -->
+  <section id="cv" class="screen">
+    <div class="screen-header"><button class="back">⬅</button><h2>Générateur de CV</h2></div>
+    <div class="card two-col">
+      <form id="cvForm">
+        <label>Nom complet<input id="cvname" required></label>
+        <label>Filière<input id="cvfiliere"></label>
+        <label>Années d'expérience<input id="cvexp" type="number" min="0" value="0"></label>
+        <label>Compétences<textarea id="cvskills"></textarea></label>
+        <div class="row"><button class="btn btn-primary" type="submit">Générer CV</button></div>
+      </form>
+      <div class="cv-preview card" id="cvPreview"><p class="muted">Aperçu du CV</p></div>
+    </div>
+  </section>
+
+  <!-- Marketplace -->
+  <section id="marketplace" class="screen">
+    <div class="screen-header"><button class="back">⬅</button><h2>Marketplace</h2></div>
+    <div class="card">
+      <div class="product" data-id="1"><div><h3>Cours particuliers (1h)</h3><p>Étudiant tuteur • 1500 F</p></div><div><button class="btn buy">Contacter</button></div></div>
+      <div class="product" data-id="2"><div><h3>Correction mémoire</h3><p>Correction complète • 3000 F</p></div><div><button class="btn buy">Acheter</button></div></div>
+      <div class="product" data-id="3"><div><h3>Création CV pro</h3><p>CV + lettre • 2000 F</p></div><div><button class="btn buy">Acheter</button></div></div>
+      <div id="marketMsg" class="muted"></div>
+    </div>
+  </section>
+
+  <!-- Settings / Params -->
+  <section id="settings" class="screen">
+    <div class="screen-header"><button class="back">⬅</button><h2>Paramètres</h2></div>
+    <div class="card">
+      <p class="muted">Gérer ton compte (simulation)</p>
+      <button class="btn btn-outline" id="logoutBtn">Se déconnecter</button>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
